@@ -2,6 +2,8 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { io, type Socket } from 'socket.io-client';
 import { apiFetch, getStoredToken, setStoredToken } from '../lib/api';
 
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL || '/';
+
 export type AuthRole = 'ADMIN' | 'SECURITY' | 'RESIDENT';
 
 export interface AuthUser {
@@ -139,7 +141,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
 
-    const s = io('/', {
+    const s = io(SOCKET_URL, {
       auth: { token },
       transports: ['websocket', 'polling'],
     });
