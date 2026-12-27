@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'ss_auth_token';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -30,7 +31,8 @@ export async function apiFetch<T = any>(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const res = await fetch(url, {
+  const requestUrl = /^https?:\/\//i.test(url) ? url : `${API_BASE_URL}${url}`;
+  const res = await fetch(requestUrl, {
     ...options,
     headers,
     credentials: 'include',
